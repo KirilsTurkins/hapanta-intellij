@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Hapanta</title>
+  <metadata>Hapanta project mark. Excluded from the project license grants. No trademark license is offered. See docs/licensing.md.</metadata>
+  <desc id="desc">A Tyrian purple universal quantifier with a triangular del counter and a gold keystone on dark plum.</desc>
+  <rect width="128" height="128" rx="29" fill="#240D25"/>
+  <path fill="#C54A91" fill-rule="evenodd" d="M16 24H36L47 49H81L92 24H112L73 108H55ZM52 63H76L64 90Z"/>
+  <path fill="#F0C46A" d="M47 24H81L74 40H54Z"/>
+</svg>

@@ -1,0 +1,105 @@
++	Add	Numbers and bases	Add two numbers with the usual cell agreement.	2‿3 + 10 gives 12‿13	U+002B
+-	Negate or subtract	Numbers and bases	Flip the sign of a value, or subtract the right from the left.	- 1‿¯2 gives ¯1‿2 · 8 - 3 gives 5	U+002D
+×	Sign or multiply	Numbers and bases	Return the sign in the same numeric form, or multiply two numbers.	× ¯3‿0‿4 gives ¯1‿0‿1 · 6 × 7 gives 42	U+00D7	-	*
+÷	Reciprocal or divide	Numbers and bases	Take a reciprocal, or divide left by right. Exact inputs give rational answers.	÷ 4 gives 1r4 · 3 ÷ 2 gives 3r2	U+00F7	=	%
+∣	Magnitude or residue	Numbers and bases	Take absolute value. With a positive integer modulus on the left, return the nonnegative remainder.	∣ ¯7 gives 7 · 5 ∣ ¯2 gives 3	U+2223	|
+⌊	Floor or minimum	Numbers and bases	Round down, or select the smaller of two numbers.	⌊ ¯1.2 gives ¯2 · 5 ⌊ 9 gives 5	U+230A	d
+⌈	Ceiling or maximum	Numbers and bases	Round up, or select the larger of two numbers.	⌈ 1.2 gives 2 · 5 ⌈ 9 gives 9	U+2308	s
+⋆	Exponential or power	Numbers and bases	Natural exponential of a float, or raise an exact base to a nonnegative integer power.	⋆ 0f32 gives 1f32 · 2 ⋆ 10 gives 1024	U+22C6	^
+√	Square root	Numbers and bases	Principal binary floating-point square root. Preserve the input width.	√ 9f32 gives 3f32	U+221A	S
+⍟	Logarithm	Numbers and bases	Natural log of a float, or logarithm with a left base of the same width.	⍟ 1f64 gives 0f64 · 2f64 ⍟ 8f64 gives 3f64	U+235F	l
+∑	Single-round sum or sum of products	Numbers and bases	Sum along the first axis, or contract two arrays by summing products. Floating results round once.	∑ 1f64‿2f64 gives 3f64	U+2211	+
+!	Factorial or choose	Numbers and bases	Factorial of a natural number. With two arguments, choose the left count from the right total.	! 5 gives 120 · 2 ! 5 gives 10	U+0021
+⊤	Encode	Numbers and bases	Encode text as UTF-8 or fixed-width fields as big-endian bytes. A scalar base gives the shortest digits of a nonnegative integer. A radix vector fixes the width.	⊤ 258u16 gives 1u8‿2u8 · 2 ⊤ 5 gives 1‿0‿1 · 24‿60‿60 ⊤ 3661 gives 1‿1‿1	U+22A4	h
+⊥	Widen or decode	Numbers and bases	Expand fixed integers to exact integers, read binary fields, convert text and Unicode scalars, or read digits with one or more radices.	⊥ 42u8 gives 42 · 24‿60‿60 ⊥ 1‿1‿1 gives 3661 · u16 ⊥ 1u8‿2u8 gives 258u16 · u32 ⊥ 'β' gives 946u32	U+22A5	H
+⍕	Render or pack	Numbers and bases	Display a value as text. With a target form, check that the entire value can be represented exactly.	⍕ 42 gives "42" · u8 ⍕ 0‿256 gives ⟨mismatch: 1⟩	U+2355	p
+=	Equal	Comparison and logic	Elementwise equality. Both signed zeros compare equal.	1‿2 = 2 gives false‿true	U+003D
+≠	First or unequal	Comparison and logic	Mark the first of each distinct item in a vector, or compare elements for inequality.	≠ 3‿1‿3 gives true‿true‿false · 3 ≠ 4 gives true	U+2260	8
+<	Less	Comparison and logic	Strict elementwise ordering.	2 < 3 gives true	U+003C
+≤	At most	Comparison and logic	Inclusive lower comparison.	2‿3 ≤ 2 gives true‿false	U+2264	4	<
+>	Greater	Comparison and logic	Strict elementwise ordering.	5 > 8 gives false	U+003E
+≥	At least	Comparison and logic	Inclusive upper comparison.	3 ≥ 3 gives true	U+2265	6	>
+≡	Match	Comparison and logic	Compare two complete structures including shape, axis names, forms and signed zeros.	[3] ≡ 3 gives false	U+2261	3
+≢	Tally or mismatch	Comparison and logic	Count major cells along the first axis. A scalar counts as one. With two inputs, negate whole-value match.	≢ [1‿2 ⋄ 3‿4] gives 2 · [3] ≢ 3 gives true	U+2262	5
+¬	Not	Comparison and logic	Complement each flag.	¬ true‿false gives false‿true	U+00AC	~
+∧	And	Comparison and logic	Both flags must be true. Both arguments are evaluated.	true ∧ false gives false	U+2227	0
+∨	Or	Comparison and logic	Either flag suffices. Both arguments are evaluated.	true ∨ false gives true	U+2228	9
+⊻	Exclusive or	Comparison and logic	True when exactly one flag is true.	true ⊻ true gives false	U+22BB	x
+∵	Bitwise	Comparison and logic	Apply a flag verb independently to the bits of equal-width fixed integers.	12u8 ∧∵ 10u8 gives 8u8 · ¬∵ 0u8 gives 255u8	U+2235	"
+‿	Strand	Shape and structure	Join scalar atoms into a vector. It binds before verbs.	2‿3 × 4 gives 8‿12	U+203F	,
+[]	Stack, index, form	Shape and structure	Stack equal cells without a left argument. After a value select cells. After a form specify dimensions.	[7] gives one-element vector · (3‿5)[1] gives 5 · ℤ[day:3] gives named vector form	U+005B U+005D
+⋄	Separator	Shape and structure	Separate rows in a stack or three verb branches in a fork.	⍴ [1‿2 ⋄ 3‿4] gives 2‿2	U+22C4	.
+⍴	Shape or reshape	Shape and structure	Read positional extents. Supply a left shape to rearrange exactly the available elements in row-major order.	⍴ 3‿4‿5 gives [3] · 2‿2 ⍴ ⍳ 4 gives [0‿1 ⋄ 2‿3]	U+2374	r
+,	Ravel, join or separate	Shape and structure	List elements in row-major order, concatenate leading axes or join texts. Also separate fields, axes and ranks.	, [1‿2 ⋄ 3‿4] gives 1‿2‿3‿4 · "ab" , "c" gives "abc"	U+002C
+⍪	Column or join columns	Shape and structure	Turn a positional vector into one column. Join equal-height vectors or matrices side by side.	⍴ ⍪ 1‿2 gives 2‿1 · 1‿2 ⍪ 3‿4 gives [1‿3 ⋄ 2‿4]	U+236A	J
+⍉	Transpose or permute	Shape and structure	Reverse all axes or list source ordinals in the desired output order. Names travel with their dimensions.	1‿0 ⍉ [1‿2 ⋄ 3‿4] gives [1‿3 ⋄ 2‿4]	U+2349	t
+⌽	Reverse or rotate	Shape and structure	Reverse the first axis. A signed left count rotates that axis toward its start.	⌽ 1‿2‿3 gives 3‿2‿1 · 1 ⌽ 1‿2‿3 gives 2‿3‿1	U+233D	v
+↑	Mix or take	Shape and structure	Stack equal-shaped boxes or interchange a record and array frame. An array form on the left checks each boxed row and reports mixed or mismatch. A signed left count takes cells from either end without padding.	2 ↑ 1‿2‿3 gives 1‿2 · ¯2 ↑ 1‿2‿3 gives 2‿3	U+2191	y
+↓	Split or drop	Shape and structure	Box each major cell. A signed left count removes cells from the start or end.	1 ↓ 1‿2‿3 gives 2‿3 · ¯1 ↓ 1‿2‿3 gives 1‿2	U+2193	u
+▽	Replicate	Shape and structure	Repeat major cells by corresponding nonnegative counts, preserving their order.	2‿0‿1 ▽ 7‿8‿9 gives 7‿7‿9	U+25BD	V
+⊂	Box or seal	Shape and structure	Enclose a value in one scalar. A seal on the left checks and hides its representation. On forms, describe the result.	≢ ⊂ 1‿2‿3 gives 1	U+2282	b
+⊃	Open or unseal	Shape and structure	Open one box. A sealed value requires its original key on the left.	⊃ ⊂ 1‿2‿3 gives 1‿2‿3	U+2283	n
+@	Axis	Shape and structure	Attach literal names with @[...] or select an axis after a modifier. Read names with @ x, replace them with names @ x or clear them with [] @ x.	+/@day (2‿5)@[day] gives 7 · @ (2‿5)@[day] gives ["day"]	U+0040
+⍳	Indices or index of	Finding and grouping	Generate indices from zero. With a vector on the left, look up each right item and return a tagged position or absence.	⍳ 3 gives 0‿1‿2 · 8‿5‿8 ⍳ 5 gives ⟨found: 1⟩	U+2373	i
+⍸	Where	Finding and grouping	Return true positions as ℤ or in a supplied integer form.	u32 ⍸ true‿false‿true gives 0u32‿2u32	U+2378	I
+⍷	Find	Finding and grouping	Mark every start of a nonempty pattern in a vector. Matches can overlap.	1‿1 ⍷ 1‿1‿1 gives true‿true‿false	U+2377	E
+⊆	Cut	Finding and grouping	Split at a pattern or mask, or gather independent start and stop ranges. Keep empty pieces in boxes.	b"aa" ⊆ b"aaa" gives (⊂ b"")‿(⊂ b"a")	U+2286	c
+∊	Member	Finding and grouping	For each element on the left, test membership in the right vector.	3‿4 ∊ 1‿3 gives true‿false	U+220A	e
+∪	Unique or union	Finding and grouping	Keep first occurrences. Combine two vectors in stable set order. Overlay record fields, taking the right value on a conflict. On tagged forms, declare alternatives.	∪ 3‿1‿3 gives 3‿1 · 1‿2 ∪ 2‿3 gives 1‿2‿3	U+222A	U
+∩	Intersection	Finding and grouping	Distinct common items, ordered by first occurrence on the left. Also keep selected record fields.	3‿2‿3‿1 ∩ 1‿3 gives 3‿1	U+2229	N
+∖	Without	Finding and grouping	Keep every left occurrence absent from the right, including duplicates. Also drop named record fields.	3‿2‿3 ∖ [2] gives 3‿3	U+2216	D
+⍋	Grade up	Finding and grouping	Stable ascending permutation. With ordered keys on the left, find the first ascending insertion position of each right item.	⍋ 4‿1‿4 gives 1‿0‿2 · 1‿4‿4 ⍋ 4 gives 1	U+234B	$
+⍒	Grade down	Finding and grouping	Stable descending permutation. With ordered keys on the left, find the first descending insertion position of each right item.	⍒ 4‿1‿4 gives 0‿2‿1 · 4‿4‿1 ⍒ 3 gives 2	U+2352	#
+⊐	Classify	Finding and grouping	Assign each distinct item a zero-based class in first-seen order.	⊐ 5‿4‿5‿8 gives 0‿1‿0‿2	U+2290	X
+⊒	Prior count	Finding and grouping	Count how often each item appeared earlier.	⊒ 5‿4‿5‿5 gives 0‿0‿1‿2	U+2292	Y
+⊔	Group	Finding and grouping	Box the index vector for each key, or group the right values by the left keys. Preserve first-seen key order.	⊃ (5‿4‿5 ⊔ 10‿20‿30)[0] gives 10‿30	U+2294	B
+⌸	By key	Finding and grouping	Give a pure verb each group of values. Require compatible result cells.	5‿4‿5 (+/)⌸ 10‿20‿30 gives 40‿20	U+2338	g
+/	Fold	Building verbs	Combine along the first axis from the left. An optional seed precedes the derived verb.	-/ 20‿5‿2 gives 13 · 10 +/ 1‿2 gives 13	U+002F
+/₂	Pairwise fold	Building verbs	Postfix slash with subscript two combines adjacent pairs. Carry an odd item forward unchanged.	-/₂ 10‿3‿2‿1 gives 6	U+002F U+2082	/
+\	Scan or escape	Building verbs	Return each successive left-fold state. Within a quoted literal introduce an escape.	+\ 2‿3‿5 gives 2‿5‿10	U+005C
+¨	Each	Building verbs	Apply a pure operand to individual elements. Assemble compatible results.	{⍵ × ⍵}¨ 2‿3 gives 4‿9	U+00A8	1	:
+⍤	Rank	Building verbs	Give a verb trailing cells of a specified rank, or specify both argument ranks with a pair.	(+/)⍤1 [1‿2 ⋄ 3‿4] gives 3‿7	U+2364	k
+⌜	Outer product	Building verbs	Pair every element on the left with every element on the right.	1‿2 ×⌜ 3‿4 gives [3‿4 ⋄ 6‿8]	U+231C	7
+.	Product, path, point	Building verbs	Between verbs, pair then fold the contracted axis. Between names select a field or module. A parenthesized expression selects a runtime field name. Between digits mark a decimal.	1‿2 +.× 3‿4 gives 11 · p.age gives the same field as p.("age") · 0.25 gives 1r4	U+002E
+⌺	Windows	Building verbs	Give a monad each complete, overlapping positional window of a fixed positive width.	(+/)⌺3 2‿4‿6‿8 gives 12‿18	U+233A	K
+∘	Compose	Building verbs	Apply the right monad first, then the left monad.	⌈∘∣ ¯2.4 gives 3	U+2218	o
+⊸	Bind left	Building verbs	Fix the left argument of a dyad.	10⊸- 3 gives 7	U+22B8	(
+⟜	Bind right	Building verbs	Fix the right argument of a dyad.	-⟜3 10 gives 7	U+27DC	)
+⍨	Swap or duplicate	Building verbs	With two arguments, swap them. With one, pass it on both sides.	2 -⍨ 7 gives 5 · ×⍨ 5 gives 25	U+2368	T
+⍥	On both	Building verbs	Apply the right monad to each argument before the left dyad combines the results.	1‿2 +⍥≢ 3‿4‿5 gives 5	U+2365	O
+⍣	Repeat	Building verbs	Apply a monad a fixed nonnegative number of times. Zero returns the input.	{⍵ + 2}⍣3 1 gives 7	U+2363	P
+⊣	Left	Building verbs	Select the entire left argument of a dyad. Both arguments are evaluated.	2 ⊣ 9 gives 2	U+22A3	_
+⊢	Right	Building verbs	Select the entire right argument of a dyad. Both arguments are evaluated.	2 ⊢ 9 gives 9	U+22A2	}
+⌾	Under	Building verbs	Transform a writable structural focus, preserving the original root.	{⍵ + 1}⌾_[1] 3‿4 gives 3‿5	U+233E	&
+⟦⟧	Fork	Building verbs	Feed one input to the outside verbs, then combine their results with the middle verb.	⟦⌈/ ⋄ - ⋄ ⌊/⟧ 8‿2‿5 gives 6	U+27E6 U+27E7	F
+←	Define	Definitions and forms	Bind a local name or define a private equation.	Square x ← x × x gives local verb	U+2190	[
+⇐	Share a binding	Definitions and forms	Make a top-level definition visible to other modules, subject to package exposure.	Square x ⇐ x × x gives shared verb	U+21D0	{
+⍠	Seal or state	Definitions and forms	Declare a checked representation in module scope, or bind private state to a request verb.	key ← ⍠ ℤ allows key ⊂ 42. Count ← 0 ⍠ Add gives Add private state.	U+2360	'
+⍙	Fields or probe	Definitions and forms	List the names of a record or its schema in sorted order, or the fields of a direct view in path order. With a text path or direct field view on the left, return exists and value.	"age" ⍙ ⟨age: 7⟩ gives ⟨exists: true, value: 7⟩	U+2359	@
+∷	Describe or check	Definitions and forms	Describe a value, check it against a form or declare a cell (x∷T) or a form argument (∷target) in a heading.	∷3‿4 gives ℤ[2] · 3 ∷ ℤ gives 3 · Square x∷ℤ ← x × x gives scalar equation	U+2237	f
+⍰	Inspect or test	Definitions and forms	Inspect the element kind, dimensions, variables and alternatives. With two arguments, test agreement and return one flag.	(⍰ b"ok").kind gives "u8" · 1‿2 ⍰ ℤ[3] gives false	U+2370	?
+⊩	Bind dimension variables	Definitions and forms	Check a pattern and bind its dimension variables. Supply prior bindings on the left to check another value against the same dimensions.	⊩ ⟨value: 3‿5, pattern: ℤ[n]⟩	U+22A9	C
+ℤ	Integer	Definitions and forms	Exact integers, including unbounded results.	∷42 gives ℤ	U+2124	z
+ℚ	Rational	Definitions and forms	Exact ratios, including exact decimal literals.	∷0.25 gives ℚ	U+211A	Z
+·	Unknown or slot	Definitions and forms	In a cell heading accept any scalar form. In a dimension list accept an unknown positional length.	x∷·[·] gives one positional vector	U+00B7	\
+→	Pure verb form	Definitions and forms	Describe the domain and result of a unary pure verb.	ℤ → ℤ gives integer to integer	U+2192	]
+⇝	Request form	Definitions and forms	Describe a unary builder and the eventual reply of its request.	text ⇝ reply gives text to a request for reply	U+21DD	W
+▦	Prefer GPU	Definitions and forms	Prefer GPU execution for a region or an equation when placement is available.	▦(Shade pixels)	U+25A6	G
+⎕	Request	Definitions and forms	Start a request definition in a heading. In an expression perform one request.	⎕ Read id gives reply to the read	U+2395	q
+⍞	Versioned cell	Definitions and forms	Build a request to create a cell, read a snapshot, wait for a change or replace a value at one revision.	count ← ⎕ ⍞ 0 creates a counter. ⎕ count ⍞ ⟨⟩ reads it.	U+235E	Q
+⊨	Law or test	Definitions and forms	Require an answer form for a pure call or, with ⎕, the reply of a request. A scalar union accepts different tags in one frame. After a quoted title check concrete assertions.	Square ℤ ⊨ ℤ gives result law · "One" ⊨ 1 = 1 gives passing test	U+22A8	L
+↞	Continue on tag	Definitions and forms	Bind a matching payload. Return another alternative unchanged from the current equation.	⟨found: p⟩ ↞ result gives continue with p or propagate	U+219E	j
+↯	Raise a fault	Definitions and forms	Signal a contract failure with one text message at the current source location.	n < 0 : ↯ "negative count" stops on a negative count	U+21AF	!
+∆	Verb name marker	Definitions and forms	Prefix a verb written in an uncased script. This is part of the name.	幅 ∆面積 高さ ← 幅 × 高さ gives dyadic area verb	U+2206	A
+()	Group	Punctuation and literals	Complete the enclosed phrase before using it as a value or verb. Parentheses also enclose rank pairs.	(2 × 3) + 4 gives 10	U+0028 U+0029
+{}	Short verb	Punctuation and literals	Make a one-expression verb. A brace without argument symbols defines a constant monad.	{⍵ + 1} 4 gives 5	U+007B U+007D
+⍺	Left argument	Punctuation and literals	The left input of the innermost brace. Its presence makes a dyad.	8 {⍺ - ⍵} 3 gives 5	U+237A	a
+⍵	Right argument	Punctuation and literals	The right or sole input of the innermost brace.	{⍵ × ⍵} 4 gives 16	U+2375	w
+⟨⟩	Record or unit	Punctuation and literals	Construct, describe or destructure a record. A parenthesized name computes a field at run time. Empty angles denote the unit value.	⟨age: 7⟩ gives one record · ∷⟨⟩ gives unit	U+27E8 U+27E9	R
+:	Field, axis or guard	Punctuation and literals	Name a field, select an axis, bind its extent or return an answer when a condition holds.	ℤ[day:7] gives seven days · x = 0 : 1 gives early answer	U+003A
+_	Ignore or focus	Punctuation and literals	Ignore a pattern component or mark the root of a structural view.	_.age gives age selector · ⟨empty: _⟩ gives ignore payload	U+005F
+…	Slice or residual	Punctuation and literals	A half-open range in a selector. In a final case bind the unmatched argument.	(4‿5‿6)[0…2] gives 4‿5 · …other gives remaining case	U+2026	m
+¯	High minus	Punctuation and literals	Sign of a negative numeric literal. Negating an expression uses the verb instead.	¯3 + 5 gives 2	U+00AF	2
+'	Character quote	Punctuation and literals	Enclose one Unicode scalar.	∷'A' gives char	U+0027
+"	Text quote	Punctuation and literals	Enclose atomic text. With prefix b make a byte vector.	∷"A" gives text · ∷b"OK" gives u8[2]	U+0022
+⍝	Comment	Punctuation and literals	Ignore the rest of the line outside literals. A leading comment can document a shared definition.	1 + 2 ⍝ sum gives 3	U+235D	;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Hapanta workspace</title>
+  <metadata>Hapanta workspace mark. Excluded from the project license grants. No trademark license is offered. See docs/licensing.md.</metadata>
+  <desc id="desc">The Hapanta mark with four mint tiles at the lower right, for workspace.hap manifests.</desc>
+  <rect width="128" height="128" rx="29" fill="#240D25"/>
+  <path fill="#C54A91" fill-rule="evenodd" d="M12 20H30L40 42H70L80 20H98L78 64H72Q64 64 64 72V96H47ZM44 55H66L55 79Z"/>
+  <path fill="#F0C46A" d="M40 20H70L64 34H46Z"/>
+  <path fill="#75E1CA" d="M72 72H88V88H72ZM96 72H112V88H96ZM72 96H88V112H72ZM96 96H112V112H96Z"/>
+</svg>

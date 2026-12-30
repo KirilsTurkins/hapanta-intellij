@@ -1,0 +1,29 @@
+Hapanta for IntelliJ IDEA
+
+The original plugin code is provided under MIT-0. See LICENSE.
+
+Hapanta 1
+Copyright 2026 Kirils Turkins
+https://github.com/KirilsTurkins/hapanta/tree/hapanta-1
+
+The glyph readings and categories in src/main/resources/glyphs.tsv follow
+the Hapanta 1 specification's glyph index. The editor adds descriptions,
+worked examples and shortcuts, and uses a tab-separated format.
+https://github.com/KirilsTurkins/hapanta/blob/hapanta-1/docs/specification/30-glyphs.md
+
+The original readings are licensed under Creative Commons Attribution 4.0
+International (https://creativecommons.org/licenses/by/4.0/). The original
+illustrative code fragments are provided under MIT-0. See LICENSES.
+
+The Hapanta mark, including the package and workspace variants and their
+scaled copies in the plugin and screenshots, is excluded from these license
+grants. No trademark license is offered. See the upstream licensing guide.
+https://github.com/KirilsTurkins/hapanta/blob/hapanta-1/docs/licensing.md
+
+Gradle Wrapper
+Copyright 2015 the original authors
+https://github.com/gradle/gradle
+
+The Gradle wrapper scripts and JAR in the source distribution are provided
+under the Apache License, Version 2.0. See LICENSES/Apache-2.0.txt.
+The wrapper is a build tool and is not included in the IntelliJ plugin.

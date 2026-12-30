@@ -1,0 +1,16 @@
+⍝ Estimate an hourly total from half-hour readings.
+Hourly readings ⇐
+    doubled ← readings × 2
+    +/ doubled
+
+⎕ Main _ ⇐
+    counts ← 3‿5‿8
+    summary ← ⟨samples: ≢ counts, total: Hourly counts⟩
+    _ ← ⎕ std.io.console.Print summary
+    0
+
+"An empty hour stays empty" ⊨
+    0 = Hourly 0‿0
+
+"Three counters report 32 per hour" ⊨
+    32 = Hourly 3‿5‿8

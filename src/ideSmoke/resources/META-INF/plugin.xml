@@ -1,0 +1,15 @@
+<idea-plugin>
+  <id>org.hapanta.smoke</id>
+  <name>Hapanta IDE checks</name>
+  <version>1</version>
+  <vendor>Hapanta</vendor>
+  <depends>org.hapanta.language</depends>
+  <depends>com.intellij.modules.lsp</depends>
+  <depends>intellij.testRunner.plugin</depends>
+  <dependencies>
+    <module name="intellij.platform.dap"/>
+  </dependencies>
+  <extensions defaultExtensionNs="com.intellij">
+    <appStarter id="hapanta-smoke" implementation="org.hapanta.idea.smoke.HapantaSmokeStarter"/>
+  </extensions>
+</idea-plugin>

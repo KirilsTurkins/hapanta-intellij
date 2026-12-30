@@ -1,0 +1,146 @@
+<idea-plugin url="https://github.com/KirilsTurkins/hapanta-intellij">
+  <id>org.hapanta.language</id>
+  <name>Hapanta</name>
+  <vendor url="https://github.com/KirilsTurkins/hapanta">Hapanta</vendor>
+  <description><![CDATA[
+    <p>Create, test and debug Hapanta 1 programs in IntelliJ IDEA.</p>
+    <ul>
+      <li>Start a CLI, desktop or backend project and explore the installed standard library.</li>
+      <li>Search project symbols and usages, follow calls and see inferred forms and array shapes.</li>
+      <li>Explore all 105 glyphs with examples and shortcuts. Press backtick twice to search.</li>
+      <li>Rename bindings, reformat code, apply lint fixes and complete package and workspace manifests.</li>
+      <li>Run tests and workspace tasks. Debug native programs with line and function breakpoints.</li>
+      <li>Explore workspace resources, review local database plans and inspect libraries and applications.</li>
+    </ul>
+    <p>Install <a href="https://github.com/KirilsTurkins/hapanta/releases/tag/hapanta-1">Hapanta 1</a>
+    with the language server, debugger, formatter and linter. Configure it under Languages &amp; Frameworks → Hapanta.</p>
+  ]]></description>
+  <change-notes><![CDATA[
+    <p><b>1.0.0</b> is the first release of Hapanta for IntelliJ IDEA.</p>
+    <p>Use File → New → Project → Hapanta to start a project, or open a .hap file.
+    Find the workspace and standard library under Tools → Hapanta.</p>
+  ]]></change-notes>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lsp</depends>
+  <depends>intellij.testRunner.plugin</depends>
+  <dependencies>
+    <module name="intellij.platform.dap"/>
+  </dependencies>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <newProjectWizard.languageGenerator implementation="org.hapanta.idea.project.HapantaProjectWizard"/>
+    <fileType name="Hapanta" language="Hapanta" extensions="hap" fileNames="workspace.lock"
+              implementationClass="org.hapanta.idea.language.HapantaFileType" fieldName="INSTANCE"/>
+    <iconProvider implementation="org.hapanta.idea.language.ManifestIcons"/>
+    <fileType name="Hapanta archive" implementationClass="org.hapanta.idea.archive.ArchiveFileType" fieldName="INSTANCE"/>
+    <fileTypeDetector implementation="org.hapanta.idea.archive.ArchiveDetector"/>
+    <fileEditorProvider implementation="org.hapanta.idea.archive.ArchiveEditorProvider"/>
+    <lang.parserDefinition language="Hapanta" implementationClass="org.hapanta.idea.language.HapantaParserDefinition"/>
+    <fileBasedIndex implementation="org.hapanta.idea.navigation.ModuleIndex"/>
+    <fileBasedIndex implementation="org.hapanta.idea.navigation.IdentifierIndex"/>
+    <gotoSymbolContributor implementation="org.hapanta.idea.navigation.ProjectSymbols"/>
+    <lang.commenter language="Hapanta" implementationClass="org.hapanta.idea.language.HapantaCommenter"/>
+    <lang.syntaxHighlighterFactory language="Hapanta" implementationClass="org.hapanta.idea.editor.HapantaHighlighter"/>
+    <lang.braceMatcher language="Hapanta" implementationClass="org.hapanta.idea.editor.HapantaPairs"/>
+    <lang.quoteHandler language="Hapanta" implementationClass="org.hapanta.idea.editor.HapantaQuotes"/>
+    <lineIndentProvider implementation="org.hapanta.idea.formatting.HapantaIndent" order="first"/>
+    <formattingService implementation="org.hapanta.idea.formatting.HapantaFormattingService" order="first"/>
+    <notificationGroup id="Hapanta" displayType="BALLOON"/>
+    <liveTemplateContext contextId="HAPANTA" implementation="org.hapanta.idea.editor.HapantaTemplateContext"/>
+    <defaultLiveTemplates file="/liveTemplates/Hapanta.xml"/>
+    <internalFileTemplate name="Hapanta File"/>
+    <internalFileTemplate name="Hapanta Program"/>
+    <internalFileTemplate name="Hapanta Tests"/>
+    <annotator language="Hapanta" implementationClass="org.hapanta.idea.editor.BracketColors"/>
+    <colorSettingsPage implementation="org.hapanta.idea.editor.HapantaColorSettings"/>
+    <platform.backend.documentation.targetProvider implementation="org.hapanta.idea.glyphs.GlyphDocumentation" order="first"/>
+    <platform.backend.documentation.targetProvider implementation="org.hapanta.idea.manifest.ManifestDocumentation" order="first"/>
+    <gotoDeclarationHandler implementation="org.hapanta.idea.manifest.ManifestNavigation"/>
+    <completion.contributor language="Hapanta" implementationClass="org.hapanta.idea.manifest.ManifestCompletion" order="first"/>
+    <intentionAction>
+      <language>Hapanta</language>
+      <className>org.hapanta.idea.manifest.CorrectManifestSpelling</className>
+      <category>Hapanta</category>
+    </intentionAction>
+    <typedHandler implementation="org.hapanta.idea.glyphs.GlyphInput" order="first"/>
+    <renameHandler implementation="org.hapanta.idea.refactoring.HapantaRename"/>
+
+    <platform.lsp.integrationProvider implementation="org.hapanta.idea.lsp.HapantaLsp"/>
+    <toolWindow id="Hapanta" factoryClass="org.hapanta.idea.toolwindow.HapantaWindow" anchor="left"
+                icon="/icons/hapanta.svg" canCloseContents="false"/>
+    <externalAnnotator language="Hapanta" implementationClass="org.hapanta.idea.analysis.HapantaAnnotator"/>
+    <codeInsight.declarativeInlayProvider language="Hapanta" implementationClass="org.hapanta.idea.analysis.FormHints"
+                                         providerId="hapanta.forms" group="TYPES_GROUP" isEnabledByDefault="true"
+                                         bundle="messages.HapantaBundle" nameKey="hints.forms" descriptionKey="hints.forms.description"/>
+    <editorNotificationProvider implementation="org.hapanta.idea.settings.InstallationNotification"/>
+    <projectConfigurable id="org.hapanta.idea.settings" displayName="Hapanta" parentId="language"
+                         instance="org.hapanta.idea.settings.HapantaConfigurable"/>
+
+    <configurationType implementation="org.hapanta.idea.execution.HapantaConfigurationType"/>
+    <runConfigurationProducer implementation="org.hapanta.idea.execution.HapantaRunProducer"/>
+    <runLineMarkerContributor language="Hapanta" implementationClass="org.hapanta.idea.execution.HapantaRunMarkers"/>
+    <platform.dap.debugAdapterSupportProvider implementation="org.hapanta.idea.debug.HapantaDebugAdapter"/>
+    <platform.dap.launchArgumentsProvider implementation="org.hapanta.idea.debug.HapantaDebugArguments"/>
+    <xdebugger.breakpointType implementation="org.hapanta.idea.debug.HapantaLineBreakpoint"/>
+    <xdebugger.breakpointType implementation="org.hapanta.idea.debug.HapantaFunctionBreakpoint"/>
+    <xdebugger.breakpointType implementation="org.hapanta.idea.debug.HiddenExceptions"/>
+  </extensions>
+
+  <projectListeners>
+    <listener class="org.hapanta.idea.toolwindow.HapantaWindow$OnOpen" topic="com.intellij.openapi.fileEditor.FileEditorManagerListener"/>
+  </projectListeners>
+  <applicationListeners>
+    <listener class="org.hapanta.idea.lsp.SourceChanges" topic="com.intellij.openapi.vfs.newvfs.BulkFileListener"/>
+  </applicationListeners>
+
+  <actions>
+    <action id="Hapanta.NewFile" class="org.hapanta.idea.editor.NewSourceFile" text="Hapanta File" icon="/icons/hapanta.svg">
+      <add-to-group group-id="NewGroup" anchor="after" relative-to-action="NewFile"/>
+    </action>
+    <group id="Hapanta.Tools" text="Hapanta" popup="true" icon="/icons/hapanta.svg">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <action id="Hapanta.OpenWorkspace" class="org.hapanta.idea.toolwindow.ShowHapantaWindow$Workspace" text="Show Workspace" icon="/icons/workspace.svg"/>
+      <action id="Hapanta.Library" class="org.hapanta.idea.toolwindow.ShowHapantaWindow$Library" text="Browse Standard Library"/>
+      <action id="Hapanta.InspectArchive" class="org.hapanta.idea.archive.InspectArchive" text="Inspect Library or Release…" icon="/icons/package.svg"/>
+      <separator/>
+      <group id="Hapanta.FileActions" text="Hapanta" popup="false">
+        <action id="Hapanta.Run" class="org.hapanta.idea.execution.CurrentFileAction$Run" text="Run Program" icon="AllIcons.Actions.Execute"/>
+        <action id="Hapanta.Debug" class="org.hapanta.idea.execution.CurrentFileAction$Debug" text="Debug Program" icon="AllIcons.Actions.StartDebugger"/>
+        <action id="Hapanta.Test" class="org.hapanta.idea.execution.CurrentFileAction$Test" text="Run Tests"/>
+        <action id="Hapanta.Integration" class="org.hapanta.idea.execution.CurrentFileAction$Integration" text="Run Integration Tests"/>
+        <separator/>
+        <action id="Hapanta.Check" class="org.hapanta.idea.execution.CurrentFileAction$Check" text="Check"/>
+        <action id="Hapanta.Build" class="org.hapanta.idea.execution.CurrentFileAction$Build" text="Build"/>
+        <action id="Hapanta.Explain" class="org.hapanta.idea.execution.CurrentFileAction$Explain" text="Explain IR"/>
+        <action id="Hapanta.Lint" class="org.hapanta.idea.execution.CurrentFileAction$Lint" text="Lint Current File"/>
+        <action id="Hapanta.CheckFormatting" class="org.hapanta.idea.execution.CurrentFileAction$CheckFormatting" text="Check Formatting"/>
+        <action id="Hapanta.ShowImports" class="org.hapanta.idea.execution.CurrentFileAction$ShowImports" text="List Standard Library Usage"/>
+        <action id="Hapanta.ShowBindings" class="org.hapanta.idea.execution.CurrentFileAction$ShowBindings" text="List Native Bindings in Use"/>
+        <separator/>
+        <group id="Hapanta.Workspace" text="Workspace" popup="true" icon="/icons/workspace.svg">
+          <action id="Hapanta.Verify" class="org.hapanta.idea.execution.CurrentFileAction$Verify" text="Verify Workspace"/>
+          <action id="Hapanta.Plan" class="org.hapanta.idea.execution.CurrentFileAction$Plan" text="Preview Build Plan"/>
+          <action id="Hapanta.Fetch" class="org.hapanta.idea.execution.CurrentFileAction$Fetch" text="Restore Locked Dependencies"/>
+          <action id="Hapanta.PreviewClean" class="org.hapanta.idea.execution.CurrentFileAction$PreviewClean" text="Preview Cleanup"/>
+        </group>
+        <action id="Hapanta.SearchGlyphs" class="org.hapanta.idea.glyphs.SearchGlyphs" text="Search Glyphs…">
+          <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt G"/>
+        </action>
+        <action id="Hapanta.DescribeGlyph" class="org.hapanta.idea.glyphs.DescribeGlyph" text="Describe Glyph at Caret"/>
+        <action id="Hapanta.Rename" class="org.hapanta.idea.refactoring.HapantaRename" text="Rename Symbol…"/>
+        <action id="Hapanta.FindProjectUsages" class="org.hapanta.idea.navigation.FindProjectUsages" text="Find Project Usages"/>
+        <action id="Hapanta.ShowInLibrary" class="org.hapanta.idea.library.ShowInLibrary" text="Show in Standard Library"/>
+      </group>
+      <separator/>
+      <action id="Hapanta.RestartServer" class="org.hapanta.idea.settings.RestartHapantaServer" text="Restart Language Server"/>
+      <action id="Hapanta.Settings" class="org.hapanta.idea.settings.ConfigureHapanta" text="Hapanta Settings…" icon="AllIcons.General.Settings"/>
+      <action id="Hapanta.Docs" class="org.hapanta.idea.settings.OpenHapantaDocs" text="Hapanta Documentation"/>
+    </group>
+    <group id="Hapanta.Editor" text="Hapanta" popup="true" icon="/icons/hapanta.svg">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+      <reference ref="Hapanta.FileActions"/>
+    </group>
+  </actions>
+</idea-plugin>

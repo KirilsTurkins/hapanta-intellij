@@ -1,0 +1,75 @@
+<templateSet group="Hapanta">
+  <template name="hmain" value="⎕ Main _ ⇐&#10;    _ ← ⎕ std.io.console.Print $MESSAGE$&#10;    0$END$" description="Application entry" toReformat="false" toShortenFQNames="false">
+    <variable name="MESSAGE" expression="" defaultValue="&quot;\&quot;Hello, Hapanta!\&quot;&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hverb" value="⍝ $DOC$&#10;$NAME$ $ARG$ ⇐&#10;    $BODY$$END$" description="Shared monadic equation" toReformat="false" toShortenFQNames="false">
+    <variable name="DOC" expression="" defaultValue="&quot;Double the value.&quot;" alwaysStopAt="true"/>
+    <variable name="NAME" expression="" defaultValue="&quot;Double&quot;" alwaysStopAt="true"/>
+    <variable name="ARG" expression="" defaultValue="&quot;x&quot;" alwaysStopAt="true"/>
+    <variable name="BODY" expression="" defaultValue="&quot;2 × x&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hdyad" value="⍝ $DOC$&#10;$LEFT$ $NAME$ $RIGHT$ ⇐&#10;    $BODY$$END$" description="Shared dyadic equation" toReformat="false" toShortenFQNames="false">
+    <variable name="DOC" expression="" defaultValue="&quot;Add two values.&quot;" alwaysStopAt="true"/>
+    <variable name="LEFT" expression="" defaultValue="&quot;x&quot;" alwaysStopAt="true"/>
+    <variable name="NAME" expression="" defaultValue="&quot;Plus&quot;" alwaysStopAt="true"/>
+    <variable name="RIGHT" expression="" defaultValue="&quot;y&quot;" alwaysStopAt="true"/>
+    <variable name="BODY" expression="" defaultValue="&quot;x + y&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hreq" value="⎕ $NAME$ $ARG$ ←&#10;    ⎕ $REQUEST$$END$" description="Request equation" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="&quot;Show&quot;" alwaysStopAt="true"/>
+    <variable name="ARG" expression="" defaultValue="&quot;message&quot;" alwaysStopAt="true"/>
+    <variable name="REQUEST" expression="" defaultValue="&quot;std.io.console.Print message&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="htest" value="&quot;$TITLE$&quot; ⊨&#10;    $CHECK$$END$" description="Assertion test" toReformat="false" toShortenFQNames="false">
+    <variable name="TITLE" expression="" defaultValue="&quot;Two plus two makes four&quot;" alwaysStopAt="true"/>
+    <variable name="CHECK" expression="" defaultValue="&quot;4 = 2 + 2&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hlaw" value="$CALL$ ⊨ $FORM$$END$" description="Result law" toReformat="false" toShortenFQNames="false">
+    <variable name="CALL" expression="" defaultValue="&quot;Double ℤ&quot;" alwaysStopAt="true"/>
+    <variable name="FORM" expression="" defaultValue="&quot;ℤ&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hprint" value="⎕ std.io.console.Print $VALUE$$END$" description="Print a value" toReformat="false" toShortenFQNames="false">
+    <variable name="VALUE" expression="" defaultValue="&quot;\&quot;Hello, Hapanta!\&quot;&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hrec" value="⟨$FIELD$: $VALUE$⟩$END$" description="Record literal" toReformat="false" toShortenFQNames="false">
+    <variable name="FIELD" expression="" defaultValue="&quot;name&quot;" alwaysStopAt="true"/>
+    <variable name="VALUE" expression="" defaultValue="&quot;\&quot;\&quot;&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hguard" value="$CONDITION$ : $RESULT$$END$" description="Guard" toReformat="false" toShortenFQNames="false">
+    <variable name="CONDITION" expression="" defaultValue="&quot;x = 0&quot;" alwaysStopAt="true"/>
+    <variable name="RESULT" expression="" defaultValue="&quot;0&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hbind" value="⟨$TAG$: $VALUE$⟩ ↞ $EXPR$$END$" description="Continue on a tag" toReformat="false" toShortenFQNames="false">
+    <variable name="TAG" expression="" defaultValue="&quot;found&quot;" alwaysStopAt="true"/>
+    <variable name="VALUE" expression="" defaultValue="&quot;item&quot;" alwaysStopAt="true"/>
+    <variable name="EXPR" expression="" defaultValue="&quot;result&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hfold" value="$VERB$/@$AXIS$ $DATA$$END$" description="Fold over a named axis" toReformat="false" toShortenFQNames="false">
+    <variable name="VERB" expression="" defaultValue="&quot;+&quot;" alwaysStopAt="true"/>
+    <variable name="AXIS" expression="" defaultValue="&quot;day&quot;" alwaysStopAt="true"/>
+    <variable name="DATA" expression="" defaultValue="&quot;values&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hgpu" value="▦($EXPR$)$END$" description="GPU-preferred region" toReformat="false" toShortenFQNames="false">
+    <variable name="EXPR" expression="" defaultValue="&quot;Shade pixels&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hpkg" value="⟨&#10;    name: &quot;$NAME$&quot;,&#10;    entry: &quot;main.Main&quot;,&#10;    tests: &quot;tests&quot;&#10;⟩$END$" description="Package manifest" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="&quot;local/app&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+  <template name="hws" value="⟨&#10;    members: [$MEMBERS$],&#10;    development: ⟨grants: [&quot;stdout&quot;]⟩&#10;⟩$END$" description="Workspace manifest" toReformat="false" toShortenFQNames="false">
+    <variable name="MEMBERS" expression="" defaultValue="&quot;\&quot;lib\&quot;&quot;" alwaysStopAt="true"/>
+    <context><option name="HAPANTA" value="true"/></context>
+  </template>
+</templateSet>
